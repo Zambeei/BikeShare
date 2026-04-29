@@ -1,5 +1,6 @@
-using System;
-using System.Collections.Generic;
+
+
+using System.Runtime.Serialization.Formatters;
 
 namespace BikeShareSP
 {
@@ -31,12 +32,34 @@ namespace BikeShareSP
                         break;
                     case "2":
                         // TODO: Implementar Cadastro conforme [REQ-02] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        Console.WriteLine("....");
                         break;
                     case "3":
-                        // TODO: Implementar Lógica de Aluguel conforme [REQ-03] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
-                        break;
+                    // Quando o usuario escolher a opcão 3, executa esse bloco
+                        Console.WriteLine("---Realizar aluguel---");
+                        Console.WriteLine("Digite o nome da bicicleta: ");
+                        //Ler o que o usuario digitou e salvar no var.
+                        string bike = Console.ReadLine();
+                        //Criar a var. para controlar se a bicicleta foi encontrada.
+                        //Comecar com "false" (não encontrada) até achar
+                        bool encontrada = false;
+                        //Percorre a lista de bicicleta ate o final
+                        for (int i=0; i <bicicletas.Count; i++)
+                        {
+                            //Compara o nome de cada bike da lista com o ususario
+                            if (bicicletas[i] == bike);
+                            {
+                                bicicletas.RemoveAt(i);
+                                Console.WriteLine("\nBicicleta alugada com sucesso!");
+                                encontrada = true;
+                            }break;
+                        }
+
+                    if (!encontrada)
+                        {
+                            Console.WriteLine("\nErro: Bicicleta não encontrada.");
+                        }
+
                     case "0":
                         emExecucao = false;
                         break;
